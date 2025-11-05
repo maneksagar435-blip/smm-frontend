@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>SMM Panel</title>
+  <style>
+    body{font-family:Arial;padding:20px;background:#f8f8f8}
+    .card{background:#fff;padding:20px;margin:10px;border-radius:8px;box-shadow:0 0 8px rgba(0,0,0,0.08)}
+    button{padding:10px 16px;border:none;background:#007bff;color:#fff;border-radius:6px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <h2>Welcome to SMM Panel</h2>
+  <div class="card">
+    <h3>Instagram Followers</h3>
+    <p>₹50 / 1k followers</p>
+    <button onclick="order('insta_followers')">Order Now</button>
+  </div>
+
+<script>
+async function order(service){
+  let name = prompt("Enter username");
+  if(!name) return alert("Canceled");
+  const backend = "YOUR_BACKEND_URL/order"; 
+  try{
+    const res = await fetch(backend, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({service, user: name})
+    });
+    const j = await res.json();
+    if(j.success) alert("Order placed! ID: " + (j.orderId || "pending"));
+    else alert("Failed");
+  } catch(err){ alert("Error: "+err.message) }
+}
+</script>
+</body>
+</html>
